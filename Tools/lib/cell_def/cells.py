@@ -29,6 +29,10 @@ class IndirectVMM_4x2(StandardCell):
         self.Vg_s = Port(circuit,self,'Vg_s','S',2*self.dim[1])
         self.VTUN_s = Port(circuit,self,'VTUN_s','S',1*self.dim[1])
 
+        # FG weight matrix: rows = drain lines, cols = gate lines, (0,0) = top-left
+        self.weight_shape = (4*self.dim[0],2*self.dim[1])
+        self.weights = None  # set from the user's weights JSON when apply_weights = 1
+
         # Initialize ports with given values
         portsInit = [Vd_P_w,Vd_R_w,Vd_R_e,Vd_P_e,Vsel_n,Vs_n,VINJ_n,GND_n,Vg_n,VTUN_n,Vsel_s,Vs_s,VINJ_s,GND_s,Vg_s,VTUN_s]
         i=0
@@ -68,6 +72,10 @@ class TA_FGbias_1x2(StandardCell):
         self.AVDD_s = Port(circuit,self,'AVDD_s','S',1*self.dim[1])
         self.VTUN_s = Port(circuit,self,'VTUN_s','S',1*self.dim[1])
         self.VINJ_s = Port(circuit,self,'VINJ_s','S',1*self.dim[1])
+
+        # FG weight matrix: rows = drain lines, cols = gate lines, (0,0) = top-left
+        self.weight_shape = (2*self.dim[0],1*self.dim[1])
+        self.weights = None  # set from the user's weights JSON when apply_weights = 1
 
         # Initialize ports with given values
         portsInit = [Vin_P_w,Vin_M_w,Vd_P_w,GND_w,OUTPUT_e,GND_n,Vg_n,Vsel_n,AVDD_n,VTUN_n,VINJ_n,GND_s,Vg_s,Vsel_s,AVDD_s,VTUN_s,VINJ_s]
