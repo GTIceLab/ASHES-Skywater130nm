@@ -5,5 +5,7 @@
   "gateSpaceIdx": 0,
   "gateSpace": 0,
   "lib_path": "../../lib",
-  "pd_tool": "openroad"
+  "pd_tool": "openroad",
+  "apply_weights": 0,
+  "weights_file": "Trail_weights.json"
 }
